@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label":"Backend tests","type":"shell","command":"uv run --project backend pytest backend/tests","group":"test","problemMatcher":[]},
+    {"label":"Frontend build","type":"shell","command":"npm --prefix frontend run build","group":"build","problemMatcher":[]},
+    {"label":"Local game","type":"shell","command":"uv run --project backend uvicorn backend.main:app --host 0.0.0.0 --port 8765 --workers 1 --ws-max-size 4096","isBackground":true,"problemMatcher":[]}
+  ]
+}
